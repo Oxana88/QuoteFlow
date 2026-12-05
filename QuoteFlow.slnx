@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/api/">
+    <Project Path="api/QuoteFlow.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QuoteFlow.Tests/QuoteFlow.Tests.csproj" />
+  </Folder>
+</Solution>

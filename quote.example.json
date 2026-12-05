@@ -1,0 +1,15 @@
+{
+  "clientName": "Northwind Studio",
+  "items": [
+    {
+      "description": "Design consultation",
+      "quantity": 2,
+      "unitPrice": 100.25
+    },
+    {
+      "description": "Project setup",
+      "quantity": 1,
+      "unitPrice": 50.50
+    }
+  ]
+}
