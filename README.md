@@ -41,3 +41,23 @@ both line items, status Draft, and a total of 251.00. Restart the API
 and repeat the GET to verify that the quote is still available.
 
 Run docker compose stop to stop PostgreSQL and keep its data.
+
+## Backend tests
+
+Run these commands from the repository root in a separate terminal.
+The application database uses port 5433. Integration tests use
+a separate PostgreSQL database named `quoteflow_test` on port 5434.
+
+```bash
+docker compose -p quoteflow-tests -f compose.test.yaml up -d --wait
+export ConnectionStrings__QuoteFlow='Host=127.0.0.1;Port=5434;Database=quoteflow_test;Username=quoteflow_test;Password=quoteflow_test_local'
+dotnet tool restore
+dotnet restore QuoteFlow.slnx
+dotnet build QuoteFlow.slnx --no-restore
+dotnet ef database update --project api --no-build
+dotnet test QuoteFlow.slnx --no-build
+```
+
+The suite covers quote totals, invalid quantities, quote creation
+and retrieval, status filtering, and rejection of the Sent-to-Draft transition.
+GitHub Actions runs the suite against a fresh PostgreSQL service.

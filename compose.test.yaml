@@ -1,0 +1,14 @@
+services:
+  test-db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: quoteflow_test
+      POSTGRES_USER: quoteflow_test
+      POSTGRES_PASSWORD: quoteflow_test_local
+    ports:
+      - '127.0.0.1:5434:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U quoteflow_test -d quoteflow_test']
+      interval: 3s
+      timeout: 3s
+      retries: 20

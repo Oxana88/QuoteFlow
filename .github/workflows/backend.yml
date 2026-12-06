@@ -1,0 +1,54 @@
+name: Backend CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: quoteflow_test
+          POSTGRES_USER: quoteflow_test
+          POSTGRES_PASSWORD: quoteflow_test_ci
+        ports:
+          - 5434:5432
+        options: >-
+          --health-cmd="pg_isready -U quoteflow_test -d quoteflow_test"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=20
+
+    env:
+      ConnectionStrings__QuoteFlow: 'Host=127.0.0.1;Port=5434;Database=quoteflow_test;Username=quoteflow_test;Password=quoteflow_test_ci'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Restore local tools
+        run: dotnet tool restore
+
+      - name: Restore packages
+        run: dotnet restore QuoteFlow.slnx
+
+      - name: Build
+        run: dotnet build QuoteFlow.slnx --configuration Release --no-restore
+
+      - name: Apply migrations to the test database
+        run: dotnet ef database update --project api --configuration Release --no-build
+
+      - name: Run backend tests
+        run: dotnet test QuoteFlow.slnx --configuration Release --no-build
