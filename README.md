@@ -5,6 +5,8 @@
 
 QuoteFlow is a client quotation manager. A manager can enter a client name, add line items, preview the total, and save a draft. Once the quote has been sent to the client, the manager can mark it as sent and find it using the status filter. Quotes and their line items are stored in PostgreSQL.
 
+[Watch the QuoteFlow demo on Google Drive](https://drive.google.com/file/d/13tORmpcg0sJFuUZfT7ZaMxNDaoS1MqjI/view?usp=sharing)
+
 ![Quote details showing the client, two line items, status and total](docs/media/quote-details.png)
 
 ## Architecture
